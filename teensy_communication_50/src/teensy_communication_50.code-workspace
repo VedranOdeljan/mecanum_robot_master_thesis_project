@@ -1,0 +1,24 @@
+{
+	"folders": [
+		{
+			"path": "../../teensy_communication_10"
+		},
+		{
+			"name": "teensy_test_krepanje",
+			"path": "../../teensy_test_krepanje"
+		},
+		{
+			"name": "teensy_commuication_20",
+			"path": "../../teensy_commuication_20"
+		},
+		{
+			"name": "teensy-test_2",
+			"path": "../../teensy-test_2"
+		},
+		{
+			"name": "teensy_communication_50",
+			"path": ".."
+		}
+	],
+	"settings": {}
+}

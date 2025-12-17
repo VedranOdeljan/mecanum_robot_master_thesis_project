@@ -1,0 +1,24 @@
+installing DKMS (Dynamica Kernel module support)
+
+sudo apt install librealsense2-utils librealsense2-dev
+
+
+vizualizacija: 
+realsense-viewer
+
+
+INSTALACIJA:
+SDK:
+https://github.com/realsenseai/librealsense/blob/master/doc/distribution_linux.md
+
+drugi SDK:
+https://github.com/realsenseai/librealsense/blob/master/doc/installation_jetson.md
+
+SOURCE:
+https://github.com/realsenseai/librealsense
+točnije:
+git clone https://github.com/realsenseai/librealsense.git
+cd librealsense
+mkdir build && cd build
+cmake ..
+cmake --build .

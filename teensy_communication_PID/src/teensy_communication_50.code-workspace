@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "../../teensy_communication_50"
+		},
+		{
+			"name": "teensy_communication_PID",
+			"path": ".."
+		}
+	],
+	"settings": {}
+}

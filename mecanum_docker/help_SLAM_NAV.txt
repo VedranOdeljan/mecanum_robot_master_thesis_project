@@ -1,0 +1,9 @@
+SLAM
+ros2 launch slam_toolbox online_async_launch.py params_file:=./src/mecanum_bringup/config/mapper_params_online_async.yaml use_sim_time:=true
+
+save map:
+ros2 service call /slam_toolbox/save_map slam_toolbox/srv/SaveMap "{name: {data: '/mecanum_ws/mapa_2'}}"
+
+NAV2:
+ros2 launch nav2_bringup bringup_launch.py params_file:=./src/mecanum_bringup/config/nav2_params.yaml map:=/mecanum_ws/mapa_3.yaml use_sim_time:=false use_rviz:=true
+

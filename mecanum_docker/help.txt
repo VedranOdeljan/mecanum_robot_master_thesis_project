@@ -1,0 +1,48 @@
+POSTUPAK: 
+1) build docker unutar mecanum_docker
+docker build -t mecanum_image .
+
+2)pokreni docker
+
+osnovno: (s teensyjem i joystickom)
+docker run -it --env="DISPLAY" --env="QT_X11_NO_MITSHM=1" --device=/dev/ttyACM0:/dev/ttyACM0 --device=/dev/input/js0:/dev/input/js0 --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" --net=host --ipc=host --pid=host --group-add dialout -v /home/matrice1/mecanum_ws:/mecanum_ws mecanum_image
+
+sa lidarom (dodano --device=/dev/ttyUSB0)
+docker run -it --env="DISPLAY" --device=/dev/ttyUSB0 --env="QT_X11_NO_MITSHM=1" --device=/dev/ttyACM0:/dev/ttyACM0 --device=/dev/input/js0:/dev/input/js0 --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" --net=host --ipc=host --pid=host --group-add dialout -v /home/matrice1/mecanum_ws:/mecanum_ws mecanum_image
+
+sa lidarom i kamerom (dodano: -v /dev:/dev i --privileged)
+docker run -it --privileged --env="DISPLAY" --device=/dev/ttyUSB0 --env="QT_X11_NO_MITSHM=1" --device=/dev/ttyACM0:/dev/ttyACM0 --device=/dev/input/js0:/dev/input/js0   -v /dev:/dev --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" --net=host --ipc=host --pid=host --group-add dialout -v /home/matrice1/mecanum_ws:/mecanum_ws mecanum_image
+
+3) spoji se u drugim terminalima na docker
+docker ps 
+docker exec -it <ime_kontejnera> bash 
+
+4) omogući pristup  na hostu 
+xhost +local:docker
+
+5) unutar dockera:
+
+ros2 launch mecanum_bringup bringup.launch.py
+ros2 launch rplidar_ros rplidar_a1_launch.py
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+**ros2 run joy joy_node
+**ros2 run teleop_twist_joy teleop_node
+
+6) dodatno
+na drugom računalu export ROS_DOMAIN=40
+Wi- Fi: CRTA-ASL
+
+build:
+colcon build --packages-select <packages
+
+kreirannje novog paketa
+ros2 pkg create --build-type ament_cmake --license Apache-2.0 <package_name>
+
+7) pokretanje navigacije i mapiranja
+unutar help_SLAM_NAV.txt
+
+
+
+
+
+

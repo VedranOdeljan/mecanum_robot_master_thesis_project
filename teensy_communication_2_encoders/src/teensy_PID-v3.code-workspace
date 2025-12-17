@@ -1,0 +1,20 @@
+{
+	"folders": [
+		{
+			"path": "../../teensy_PID-v3"
+		},
+		{
+			"name": "teensy_matej",
+			"path": ".."
+		},
+		{
+			"name": "teensy_communication_filter",
+			"path": "../../teensy_communication_filter"
+		},
+		{
+			"name": "teensy_listener_enocders",
+			"path": "../../teensy_listener_enocders"
+		}
+	],
+	"settings": {}
+}
